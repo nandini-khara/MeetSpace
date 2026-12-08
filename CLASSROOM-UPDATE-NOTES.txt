@@ -1,0 +1,31 @@
+YOOM MEETSPACE — FOCUSED UPDATE
+Baseline: user-provided yoom-meetspace-fixed.zip
+
+Implemented in this update:
+- One Whiteboard tab and one Participants panel (right side).
+- Right-side participant list with host mute/unmute/remove actions.
+- Maximum six meeting tiles.
+- Whiteboard stays within a bounded area and scrolls internally as more space is added.
+- Class chat is stored in PostgreSQL and includes sender name and time; late joiners load existing history.
+- Cloudflare quick-tunnel HTTPS origins are accepted for invite URLs and Vite dev host checking.
+
+Database:
+- Re-run server/schema.sql against the existing yoom_meetspace database to add meeting_chat_messages.
+
+Security:
+- The uploaded archive contained server/.env. It has deliberately NOT been copied into this output archive.
+- Copy server/.env.example to server/.env and re-enter/rotate credentials as needed. Do not publish real secrets.
+
+Not implemented yet (requires additional backend/session lifecycle work):
+- Waiting room with grace-period admission and host notifications.
+- Participant rejoin requests and host approval.
+- Host rejoin while another participant remains.
+- Automatically ending the class when the final participant leaves.
+- Ongoing-classes dashboard with permission requests.
+- Actual joined-participant attendance counts.
+- Local-disk MP4 recording. Current LiveKit Cloud Egress implementation still requires S3-compatible storage; local recording needs self-hosted Egress with a shared local output directory.
+
+Validation:
+- App.jsx and LiveMeetingRoom.jsx parsed successfully with Babel.
+- server/index.js passed Node syntax checking.
+- A production Vite build could not be completed in this environment because the supplied node_modules archive is missing @rollup/rollup-linux-x64-gnu. Run npm install on Windows before starting/building.

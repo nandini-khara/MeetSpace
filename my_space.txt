@@ -1,0 +1,33 @@
+we have installed npm[node package manager] wich will read your project's package.json
+npm read your project's package.json.
+
+It found the dev command, which runs Vite.
+
+Vite started a development server on your computer.
+
+Vite selected port 5173.
+
+It displayed http://localhost:5173/ so your browser can open the frontend.
+
+What is localhost?
+
+localhost means your own computer. The address 127.0.0.1 also refers to your computer.
+
+What is port 5173?
+
+A port is like a numbered door through which a program receives network requests. Vite is listening on port 5173.
+
+
+
+
+
+
+
+File	                     	 Technology      	Purpose
+package.json			npm / JSON		Project details, dependencies and commands such as npm run dev
+package-lock.json		npm / JSON		Records the installed package versions
+index.html			HTML			Main HTML page that loads the React app
+src/main.jsx or main.tsx	React / JS or TS	Starts the React application
+src/App.jsx or App.tsx		React			Main application UI and page structure
+CSS files			CSS / Bootstrap		Styling, layout and responsiveness
+node_modules/			npm packages		Installed React, Bootstrap, Vite and other libraries

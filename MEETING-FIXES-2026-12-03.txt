@@ -1,0 +1,13 @@
+YOOM MeetSpace meeting-flow fixes
+
+1. Starting a meeting now opens the actual LiveKit room. The app previously stored the room state but did not navigate to the room page.
+2. Shared invite routes also navigate into the room after receiving a LiveKit token.
+3. Scheduled meetings can be deleted from the Upcoming page using the trash icon. The API permits deletion only while status is scheduled; live meetings must be ended by the teacher.
+4. Development-only unrecorded testing is available with ALLOW_UNRECORDED_TEST=true. This is ONLY for testing camera, microphone, screen share and participants before S3 recording is configured. The room UI explicitly labels these sessions NOT RECORDED.
+5. For actual classes, configure RECORDING_S3_BUCKET, RECORDING_S3_REGION, RECORDING_S3_ACCESS_KEY and RECORDING_S3_SECRET_KEY, remove/disable ALLOW_UNRECORDED_TEST, and configure the LiveKit webhook and Egress.
+
+After replacing the project files, restart both Vite and the Node server. Run server/schema.sql again to add the started_at and ended_at columns used by Previous classes. The ALTER TABLE statements are safe for an existing database.
+
+6. Local-network testing now binds Vite and the API to 0.0.0.0, derives the API host from the frontend hostname, and allows private-LAN origins in development. Use the host computer's LAN IP in the invite URL. Camera/microphone access on another device requires HTTPS or a secure tunnel in most browsers.
+7. Completed classes are persisted in Previous classes with actual start/end timestamps, duration, and links to available recordings and whiteboard PDFs.
+8. Whiteboard supports additional scrollable pages, adjustable pen/eraser thickness, and multipage PDF export.

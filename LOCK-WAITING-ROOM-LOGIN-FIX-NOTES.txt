@@ -1,0 +1,37 @@
+YOOM MeetSpace - fixes: "Too many attempts" login message, instant Lock/Unlock, waiting-room pop-up
+====================================================================================================
+
+HOW TO APPLY
+  Replace the files below, then RESTART the Node server (cd server && npm run dev). Restarting also clears the old
+  rate-limit counter that is currently blocking you. No npm install and no database change needed.
+
+1. "Too many attempts. Please wait 15 minutes and try again."  (server/index.js)
+   Cause: one limiter (15 requests / 15 min) covered EVERYTHING under /api/auth, including /auth/me, which the page calls on
+   every refresh. Through the Cloudflare tunnel all users also share one IP, so one bucket was shared by everybody.
+   Refreshing the page a few times + a few logins used it up, then even the session check failed and you landed on the
+   login page, which also said "Too many attempts".
+   Fix: only login / signup / verify-email / resend-code / forgot-password / reset-password are limited, only FAILED
+   attempts count, and every account email has its own bucket. /auth/me and /auth/logout are never limited.
+   Brute-force protection is kept (15 wrong attempts on one account -> that account waits 15 minutes).
+   The password-change / delete-account limiter got the same treatment (per user, failed attempts only).
+
+2. Lock / Unlock needed a page refresh  (src/LiveMeetingRoom.jsx)
+   Cause: the background poll that reads the lock state could return an OLD answer (slow tunnel) and overwrite the button
+   after you clicked, so it flipped back to "Lock class" although the class was locked.
+   Fix: the button changes the instant you click (it is only rolled back if the server refuses), and a background answer
+   is ignored if a click happened while it was on its way. A 12 s timeout means the button can never get stuck.
+   Only the host sees the button (header, control bar, waiting-room card). The server also refuses anyone who is not
+   the class owner (403).
+
+3. Waiting room flow
+   - Host starts the class -> locks it -> everyone who is not already inside waits on a "Waiting room" screen.
+   - The host gets a pop-up on every tab (Meeting / Whiteboard / Quiz): "<name> wants to join the meeting" with
+     [Reject] and [Admit] buttons (plus a chime and a badge on the lock button). The Waiting room card still has the buttons too.
+   - Admit  -> that person joins the meeting automatically.
+   - Reject -> that person sees "The host denied your request".
+   - Admit / Reject disappear from the host screen immediately and never re-appear from a late background answer.
+   - Waiting-room polling is now 2 s (was 3 s) and is never cached.
+
+FILES CHANGED
+  server/index.js, src/LiveMeetingRoom.jsx, src/live-room.css, src/App.jsx (waiting-screen wording only)
+  Nothing else was touched.

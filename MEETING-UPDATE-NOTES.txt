@@ -1,0 +1,34 @@
+YOOM Meetspace — live classroom implementation
+
+Implemented in source:
+- Replaced the simulated room UI with LiveKit's real-time video conference UI.
+- LiveKit room tokens are issued only by the authenticated backend; API secrets remain server-side.
+- Camera, microphone, remote audio/video, screen sharing and in-room chat use LiveKit.
+- Host start creates the LiveKit room and starts a composite MP4 audio+video Egress recording before returning the host token.
+- Students join the same LiveKit room through the meeting invite link/code.
+- Leaving disconnects only that participant. The room and recording continue while other participants remain.
+- Host-only end endpoint stops Egress, deletes the LiveKit room and marks the meeting ended.
+- Host can remove participants and mute/unmute their published microphone tracks.
+- Live collaborative whiteboard supports pen, eraser, clear, and synchronized drawing.
+- Before host ends the class, the whiteboard is exported to PDF, uploaded to the API server, stored on disk, and indexed in PostgreSQL.
+- Recording and whiteboard PDF library views are connected to backend APIs.
+- Added schema for recordings and whiteboard exports.
+- Removed private server/.env from the distributable project.
+
+External setup still required before real sessions can run:
+- Configure LiveKit Cloud URL/API key/API secret and enable Egress.
+- Configure S3-compatible bucket credentials for MP4 recording storage.
+- Configure the LiveKit webhook URL at https://YOUR_API_HOST/api/livekit/webhook.
+- For remote unmute on LiveKit Cloud, enable the project setting “Admins can remotely unmute tracks”.
+- Run npm install in the frontend and server folders, and apply server/schema.sql to PostgreSQL.
+
+See README-SETUP.md for the full setup instructions and important storage/deployment notes.
+
+
+Focused update 2026-12-04:
+- Removed duplicate participant and whiteboard shortcuts; participant list now lives in the right panel.
+- Limited the meeting stage to six LiveKit tiles.
+- Bounded the whiteboard viewport and restored internal scrolling instead of page growth.
+- Added PostgreSQL-backed class chat history with sender names and timestamps for late joiners.
+- Added Cloudflare quick-tunnel origin handling and dynamic Vite dev allowed-host support.
+- See README-SETUP.md for the exact scope and explicitly outstanding server-side workflows.

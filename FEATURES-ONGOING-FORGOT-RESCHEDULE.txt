@@ -1,0 +1,10 @@
+New features (nothing else changed)
+
+1. Ongoing meetings for participants: the server now records a participant as part of a class the moment they get their join token, so a participant who leaves a live class sees it in Ongoing meetings and can rejoin, same as the host (previously this depended on the LiveKit webhook).
+2. Forgot password: "Forgot password?" on the login page -> email -> 6-digit code (10 minutes, 5 attempts) -> new password. New table password_resets (created automatically at server start, also added to server/schema.sql). With DEV_SHOW_OTP=true and no SMTP, the code prints in the server terminal.
+3. Scheduled classes (Upcoming):
+   - Before the start time: Start, Reschedule and Delete are available.
+   - From the start time to 10 minutes after: "Start now · N min left" badge; Start and Delete only.
+   - From 11 minutes after the start time: red "Missed" badge; Start is disabled; Reschedule and Delete are available.
+   Reschedule keeps the same invite link. The server enforces these rules.
+Restart the Node server after replacing the files.

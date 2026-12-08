@@ -1,0 +1,29 @@
+YOOM MeetSpace - Lock / Unlock + Waiting Room (real-time update)
+================================================================
+This project has no Socket.IO. Instead of adding a package, instant push uses Server-Sent Events (SSE)
+over the existing Express server: GET /api/meetings/:code/events. The old 2-second polling stays as a fallback.
+No npm install needed. Restart the server (cd server && npm run dev); the DB migration runs automatically.
+
+FILES CHANGED
+  server/index.js   - SSE hub; statuses are now PENDING / ADMITTED / REJECTED (auto-migrated);
+                      lock/unlock, join (token), admit/reject, cancel push updates instantly;
+                      unlock no longer auto-admits; new POST /waiting/request-again
+  server/schema.sql - status column uses PENDING / ADMITTED / REJECTED
+  src/LiveMeetingRoom.jsx - host hook listens to the push stream; request shows the meeting title
+  src/App.jsx       - student WaitingScreen: push + required messages + "Ask to join again"
+
+BEHAVIOUR
+  Lock: DB updated, button flips instantly, everyone already in the room stays connected.
+  Student on locked class: no LiveKit token; request saved once per user+meeting (UNIQUE), host notified instantly.
+  Admit: host-only check, status ADMITTED, student told instantly, student then receives a token (one entry).
+  Reject: host-only check, status REJECTED, no token ever; refresh/reconnect still returns "declined".
+          "Ask to join again" creates a new PENDING request that needs a new decision.
+  Unlock: DB updated, button flips instantly, pending requests are cleared (NOT marked ADMITTED),
+          waiting students are told the class is open and join like any new participant.
+
+FOLLOW-UP FIX: "Could not join the live class" when joining a locked class
+  server/index.js - the status migration now drops ANY old status CHECK constraint (not just by name) and, if the
+                    database still rejects 'PENDING' (error 23514), repairs it once and retries, so a locked class
+                    always answers "waiting" instead of an error.
+  src/App.jsx     - on entering the waiting room the address becomes /meet/<code>, so a refresh returns to the
+                    same waiting / declined state (the server remembers PENDING and REJECTED).

@@ -1,0 +1,45 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build files
+dist/
+**/dist/
+build/
+
+# Private uploads and recordings
+uploads/
+server/uploads/
+recordings/
+server/recordings/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Database files and backups
+*.sqlite
+*.sqlite3
+*.dump
+*.bak

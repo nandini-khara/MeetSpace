@@ -1,0 +1,176 @@
+.yoom-live-room{height:100vh;min-height:650px;background:#101827;color:#f8fafc;display:flex;flex-direction:column}.yoom-live-header{min-height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:9px 20px;background:#172235;border-bottom:1px solid #344155;gap:12px}.yoom-live-brand,.yoom-header-actions{display:flex;align-items:center;gap:12px;min-width:0}.yoom-live-header b{font-size:18px;letter-spacing:2px}.yoom-live-header span{color:#8291a8}.yoom-room-code{font-size:10px;color:#c1cddd;background:#26354a;padding:5px 8px;border-radius:6px;white-space:nowrap}.yoom-live-header strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yoom-live-header button,.yoom-board-actions button,.yoom-person-actions button,.yoom-board-controls button{border:1px solid #59677c;border-radius:8px;background:#26354a;color:#fff;padding:8px 11px;white-space:nowrap}.yoom-live-header .end-class{background:#c83d4b;border-color:#c83d4b}.live-pill{font-size:10px;color:#ff6d77;background:#4b2634;padding:5px 8px;border-radius:20px;white-space:nowrap}.yoom-live-content{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;padding:14px;min-height:0;flex:1}.yoom-stage{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-radius:12px;background:#1b293d;border:1px solid #35445a}.yoom-stage-tabs{display:flex;gap:6px;padding:10px 12px;background:#172235;border-bottom:1px solid #35445a}.yoom-stage-tabs button{border:1px solid #526078;border-radius:8px;background:#26354a;color:#dce6f4;padding:7px 13px}.yoom-stage-tabs button.active{background:#e8efff;color:#172033;border-color:#e8efff;font-weight:700}.yoom-stage-view{flex:1;min-height:0;overflow:auto;padding:12px}.yoom-stage-view[style*="display: block"]{display:block!important}.yoom-stage-view:has(.lk-video-conference){padding:0;overflow:hidden}.yoom-stage-view .lk-video-conference{height:100%;min-height:480px}.yoom-stage-board{overflow:hidden}.yoom-class-tools{display:flex;flex-direction:column;gap:12px;overflow:auto}.yoom-tool-shortcut{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border:1px solid #35445a;border-radius:12px;background:#1b293d;color:#f8fafc}.yoom-tool-shortcut>span{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#2b3d57;font-size:18px}.yoom-tool-shortcut>div{display:flex;flex-direction:column;gap:4px;flex:1}.yoom-tool-shortcut b{font-size:13px}.yoom-tool-shortcut small,.yoom-side-tip{font-size:11px;color:#aab7c9}.yoom-side-tip{padding:12px;line-height:1.6;background:#1b293d;border:1px solid #35445a;border-radius:10px}.yoom-side-tip i{margin-right:5px}.yoom-tool-card{background:#1b293d;border:1px solid #35445a;border-radius:12px;padding:14px}.yoom-tool-card h2{font-size:20px;margin:0 0 14px;display:flex;justify-content:space-between}.yoom-tool-card h2 span{color:#b6c4d8}.yoom-person{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #344155}.yoom-avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:#344d70;color:#fff;font-weight:700}.yoom-person-name{display:flex;flex-direction:column;min-width:0;flex:1}.yoom-person b{font-size:13px;overflow:hidden;text-overflow:ellipsis}.yoom-person small,.yoom-tool-card>small{font-size:11px;color:#aab7c9}.yoom-person-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.yoom-person-actions button{font-size:10px;padding:5px 7px}.yoom-person-actions button:last-child{background:#5c2b36;border-color:#7c3946}.yoom-board-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.yoom-board-heading h2{margin:0 0 4px}.yoom-board-heading small{font-size:11px;color:#aab7c9}.yoom-board-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.yoom-board-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:#c5d2e4}.yoom-board-controls input[type=color]{width:30px;height:28px;padding:0;border:0;background:transparent}.yoom-board-controls input[type=range]{width:100px;accent-color:#91b8ff}.yoom-board-controls button{font-size:11px;padding:6px 9px}.yoom-board-scroll{height:min(65vh,720px);min-height:260px;overflow:auto;background:#fff;border-radius:7px;overscroll-behavior:contain}.yoom-board-canvas{width:100%;height:auto;display:block;background:#fff;touch-action:none}.yoom-board-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.yoom-board-actions button{font-size:11px;flex:1}.yoom-board-actions button:disabled{opacity:.4}.yoom-notice{display:block;color:#a9d8ff;font-size:11px;margin-top:8px}.yoom-live-error{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#8b2635;padding:10px 14px;border-radius:8px;z-index:99}.live-room-loading{height:100vh;display:grid;place-items:center;background:#101827;color:white}.previous-session{padding:8px 0 14px;border-top:1px solid #e9edf4}.previous-session-details,.previous-session-links{display:flex;gap:16px;flex-wrap:wrap;padding:8px 0 4px 56px;font-size:12px;color:#68758a}.previous-session-links{align-items:center}.session-muted{font-size:12px;color:#8993a4}.previous-session-links .btn-outline-custom{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:1000px){.yoom-live-content{grid-template-columns:1fr;overflow:auto}.yoom-stage{min-height:65vh}.yoom-class-tools{overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.yoom-side-tip{grid-column:1/-1}.yoom-live-room{height:auto;min-height:100vh}.yoom-live-header{height:auto;flex-wrap:wrap;padding:10px}.yoom-live-brand{flex-wrap:wrap}.yoom-header-actions{flex-wrap:wrap}.yoom-board-scroll{height:60vh}}
+@media(max-width:600px){.yoom-live-content{padding:8px;gap:8px}.yoom-live-brand{gap:7px}.yoom-live-header strong{max-width:150px}.yoom-header-actions{width:100%;gap:6px}.yoom-header-actions button{flex:1;font-size:11px;padding:7px}.yoom-stage-tabs{padding:8px;gap:5px}.yoom-stage-tabs button{flex:1;padding:7px 4px;font-size:11px}.yoom-class-tools{grid-template-columns:1fr}.yoom-person{flex-wrap:wrap}.yoom-person-actions{width:100%;padding-left:50px;justify-content:flex-start}.yoom-board-controls{width:100%}.yoom-board-actions button{min-width:42%}.previous-session-details,.previous-session-links{padding-left:8px}}
+
+.yoom-quick-people{padding:12px;background:#1b293d;border:1px solid #35445a;border-radius:12px}.yoom-quick-people h3{display:flex;justify-content:space-between;margin:0 0 8px;font-size:13px}.yoom-quick-people h3 span{color:#aab7c9}.yoom-quick-people button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 0;border:0;border-top:1px solid #344155;background:transparent;color:#f8fafc;text-align:left;font-size:11px}.yoom-quick-people button>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yoom-quick-avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#344d70;font-weight:700}.yoom-quick-people button i{color:#93a4bb}
+
+
+/* Focused meeting-room usability updates; existing visual palette is retained. */
+.yoom-live-room{height:auto;min-height:100vh;overflow:visible}
+.yoom-live-content{flex:none;min-height:calc(100vh - 64px);align-items:start;overflow:visible}
+.yoom-stage{min-height:72vh;overflow:visible}
+.yoom-stage-view{overflow:visible}
+.yoom-stage-board{overflow:visible}
+.yoom-board-scroll{height:auto;min-height:260px;max-height:none;overflow:visible;background:#fff}
+.yoom-board-canvas{height:auto;max-width:100%}
+.yoom-person-profile{display:flex;align-items:center;gap:12px;flex:1;min-width:180px;border:0;padding:0;background:transparent;color:inherit;text-align:left}
+.yoom-person.selected{background:rgba(145,184,255,.08)}
+.yoom-selected-profile{display:flex;align-items:center;gap:12px;padding:12px;margin-top:12px;border:1px solid #526078;border-radius:10px;background:#172235}
+.yoom-selected-profile>div:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}
+.yoom-selected-profile small{color:#aab7c9;font-size:11px}
+.yoom-selected-profile button{border:1px solid #59677c;border-radius:7px;background:#26354a;color:white;padding:6px 10px}
+.yoom-meeting-stage{display:flex;flex-direction:column;gap:12px;min-height:520px;padding:12px}
+.yoom-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-content:start;min-height:380px}
+.yoom-video-tile,.yoom-video-placeholder{position:relative;min-height:260px;overflow:hidden;border:1px solid #35445a;border-radius:12px;background:#101827;color:#f8fafc}
+.yoom-video-tile .lk-participant-tile{height:100%;min-height:260px}
+.yoom-video-tile video{object-fit:contain}
+.yoom-video-name{position:absolute;left:10px;bottom:10px;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.65);font-size:12px;z-index:2}
+.yoom-video-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.yoom-video-avatar{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:#344d70;font-size:34px;overflow:hidden}
+.yoom-video-avatar img{width:100%;height:100%;object-fit:cover}
+.yoom-camera-placeholder{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#101827}
+.yoom-camera-placeholder>b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yoom-you-badge{position:absolute;top:10px;right:10px;z-index:5;padding:4px 8px;border-radius:7px;background:#3d68b8;color:#fff;font-size:11px;font-weight:700}
+.yoom-media-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;border-top:1px solid #35445a}
+.yoom-media-controls button,.yoom-chat-form button{border:1px solid #59677c;border-radius:8px;background:#26354a;color:#fff;padding:9px 12px;font-size:12px}
+.yoom-media-controls button.is-off{background:#5c2b36;border-color:#7c3946}
+.yoom-media-controls button.is-on{background:#285c49;border-color:#398568}
+.yoom-media-notice{padding:10px 12px;border:1px solid #7c5a36;border-radius:8px;background:#3a2c1d;color:#ffe0b5;font-size:12px;line-height:1.5}
+.yoom-chat-panel{display:flex;flex-direction:column;gap:10px;max-height:360px;padding:12px;border:1px solid #35445a;border-radius:10px;background:#172235}
+.yoom-chat-panel h3{margin:0;font-size:15px}
+.yoom-chat-messages{display:flex;flex-direction:column;gap:9px;min-height:100px;max-height:220px;overflow:auto}
+.yoom-chat-message{padding:8px 10px;border-radius:8px;background:#26354a}
+.yoom-chat-message b{font-size:11px;color:#a9c8ff}
+.yoom-chat-message p{margin:3px 0 0;font-size:13px;overflow-wrap:anywhere}
+.yoom-chat-form{display:flex;gap:8px}
+.yoom-chat-form input{flex:1;min-width:0;border:1px solid #59677c;border-radius:8px;background:#101827;color:#fff;padding:9px 10px}
+.yoom-chat-form button:disabled{opacity:.45}
+@media(max-width:1000px){.yoom-live-content{overflow:visible}.yoom-stage{min-height:65vh}.yoom-board-scroll{height:auto;max-height:none}}
+@media(max-width:600px){.yoom-live-room{min-height:100vh;height:auto}.yoom-live-content{overflow:visible}.yoom-stage{min-height:60vh}.yoom-meeting-stage{padding:7px}.yoom-video-grid{grid-template-columns:1fr}.yoom-video-tile,.yoom-video-placeholder{min-height:220px}.yoom-media-controls button{flex:1 1 42%;}}
+
+/* Fixed classroom viewport: the board scrolls inside its own bounded panel. */
+.yoom-live-room{height:100vh;min-height:0;overflow:hidden}
+.yoom-live-content{flex:1;min-height:0;height:calc(100vh - 64px);overflow:hidden;align-items:stretch}
+.yoom-stage{min-height:0;height:100%;overflow:hidden}
+.yoom-stage-view{min-height:0;overflow:auto}
+.yoom-stage-board{overflow:hidden!important}
+.yoom-board-scroll{height:calc(100vh - 250px);min-height:220px;max-height:680px;overflow:auto!important;overscroll-behavior:contain}
+.yoom-board-canvas{height:auto;max-width:100%;display:block}
+.yoom-class-tools{min-height:0;max-height:100%;overflow:auto}
+.yoom-participants-main{overflow:auto;max-height:100%;min-height:0}
+.yoom-person{align-items:flex-start;flex-wrap:wrap}
+.yoom-person-actions{width:100%;padding-left:50px;justify-content:flex-start}
+.yoom-video-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:calc(100vh - 220px);overflow:auto}
+.yoom-video-tile,.yoom-video-placeholder{min-height:190px}
+.yoom-chat-message{position:relative;padding-right:64px}
+.yoom-chat-message time{position:absolute;right:9px;top:9px;color:#aab7c9;font-size:10px}
+@media(max-width:1000px){
+ .yoom-live-room{height:auto;min-height:100vh;overflow:visible}
+ .yoom-live-content{height:auto;overflow:visible;display:flex;flex-direction:column}
+ .yoom-stage{height:auto;min-height:65vh}
+ .yoom-class-tools{max-height:420px}
+ .yoom-board-scroll{height:60vh;max-height:680px}
+ .yoom-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+}
+@media(max-width:600px){
+ .yoom-video-grid{grid-template-columns:1fr}
+ .yoom-board-scroll{height:55vh}
+}
+
+
+/* Requested whiteboard document scrolling and participant-list expansion. */
+.yoom-live-room{height:auto!important;min-height:100vh;overflow:visible!important}
+.yoom-live-content{height:auto!important;min-height:calc(100vh - 64px);overflow:visible!important;align-items:start!important;flex:none}
+.yoom-stage{height:auto!important;min-height:72vh;overflow:visible!important}
+.yoom-stage-view,.yoom-stage-board{height:auto!important;min-height:0;overflow:visible!important}
+.yoom-board-scroll{height:auto!important;min-height:260px;max-height:none!important;overflow:visible!important}
+.yoom-board-canvas{width:100%;height:auto;display:block}
+.yoom-class-tools,.yoom-participants-main{max-height:none!important;overflow:visible!important}
+.yoom-view-participants{width:100%;margin-top:10px;padding:9px 12px;border:1px solid #59677c;border-radius:8px;background:#26354a;color:#dbeafe;font-size:12px}
+.library-focus{outline:3px solid #8bb8ff!important;background:#edf4ff!important;scroll-margin-top:100px}
+@media(max-width:1000px){.yoom-live-room{height:auto!important;overflow:visible!important}.yoom-live-content{height:auto!important;overflow:visible!important}.yoom-board-scroll{height:auto!important;max-height:none!important}}
+
+/* Whiteboard keeps a fixed size; extra pages added with "Add space" scroll inside it. */
+.yoom-board-scroll{height:clamp(320px,calc(100vh - 330px),620px)!important;min-height:320px!important;max-height:620px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain}
+@media(max-width:1000px){.yoom-board-scroll{height:60vh!important;max-height:620px!important;overflow-y:auto!important;overflow-x:hidden!important}}
+
+/* Video tiles keep one fixed size, whether the camera is on or off. */
+.yoom-video-grid{grid-auto-rows:240px;align-content:start}
+.yoom-video-tile,.yoom-video-placeholder{height:240px!important;min-height:240px!important;max-height:240px!important;overflow:hidden}
+.yoom-video-tile .lk-participant-tile{height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden}
+.yoom-video-tile .lk-participant-media,.yoom-video-tile .lk-participant-media-video,.yoom-video-tile video{width:100%!important;height:100%!important;max-height:100%!important}
+
+
+/* Waiting room, lock button and live quiz / poll */
+.yoom-live-header button.is-locked{background:#7a5a1e;border-color:#c99a3b}
+.yoom-lock-state{display:block;margin:-6px 0 8px;line-height:1.5}.yoom-lock-state.locked{color:#f5c677}
+.yoom-waiting-empty{display:block;padding-top:8px}
+.yoom-waiting-list{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.yoom-waiting-more{width:100%;margin-top:8px;padding:8px 10px;border:1px solid #59677c;border-radius:8px;background:#26354a;color:#dbeafe;font-size:12px}
+.yoom-person-actions .yoom-admit{background:#1f6b4a;border-color:#2f9a6d}
+.yoom-participant-search{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;padding:8px 10px;border:1px solid #59677c;border-radius:8px;background:#101827;color:#aab7c9}
+.yoom-participant-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.yoom-participant-search input::placeholder{color:#aab7c9}
+.yoom-participant-empty{display:block;padding:10px 0;color:#aab7c9;font-size:12px}
+.yoom-participant-notices{position:fixed;top:78px;right:18px;z-index:125;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 20px));pointer-events:none}
+.yoom-participant-notice{padding:12px 14px;border:1px solid #4f78b3;border-radius:10px;background:#22406b;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;line-height:1.4;animation:yoomJoinIn .22s ease-out}
+.yoom-floating-notice{position:fixed;top:78px;right:18px;z-index:120;max-width:340px;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#22406b;border:1px solid #4f78b3;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;line-height:1.4}
+.yoom-floating-notice button{flex:none;border:1px solid #8fb4ee;border-radius:8px;background:#e8efff;color:#172033;padding:6px 10px;font-weight:700;font-size:12px}
+.yoom-tab-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:7px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:10px;font-weight:700}
+.yoom-activities{display:flex;flex-direction:column;gap:14px}
+.yoom-activities-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.yoom-activities-head h2{margin:0 0 4px;font-size:20px}.yoom-activities-head small{font-size:11px;color:#aab7c9}
+.yoom-activity-primary{border:1px solid #6f95d8;border-radius:8px;background:#3d68b8;color:#fff;padding:8px 13px;font-size:12px;font-weight:700}
+.yoom-activity-primary:disabled{opacity:.45;cursor:not-allowed}
+.yoom-activity-form{display:flex;flex-direction:column;gap:12px;padding:14px;background:#172235;border:1px solid #35445a;border-radius:12px}
+.yoom-activity-form label,.yoom-activity-options>span{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c5d2e4}
+.yoom-activity-form textarea,.yoom-activity-form input:not([type=radio]){width:100%;background:#101827;border:1px solid #475873;border-radius:8px;color:#fff;padding:8px 10px;font-size:13px}
+.yoom-activity-kind{display:flex;gap:6px}.yoom-activity-kind button{flex:1;border:1px solid #526078;border-radius:8px;background:#26354a;color:#dce6f4;padding:7px}.yoom-activity-kind button.active{background:#e8efff;color:#172033;font-weight:700}
+.yoom-activity-options{display:flex;flex-direction:column;gap:8px}
+.yoom-activity-option-row{display:flex;align-items:center;gap:8px}.yoom-activity-option-row input[type=radio]{flex:none;accent-color:#59d19a}
+.yoom-activity-option-row button,.yoom-activity-add{border:1px solid #59677c;border-radius:8px;background:#26354a;color:#fff;padding:6px 10px;font-size:12px}.yoom-activity-add{align-self:flex-start}
+.yoom-activity-empty{color:#aab7c9;font-size:13px;margin:6px 0}
+.yoom-activity-card{background:#172235;border:1px solid #35445a;border-radius:12px;padding:14px}.yoom-activity-card.is-open{border-color:#5b86cf}
+.yoom-activity-card header{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.yoom-activity-card header small{color:#aab7c9;font-size:11px;margin-right:auto}
+.yoom-activity-card h3{font-size:16px;margin:0 0 12px;line-height:1.4;word-break:break-word}
+.yoom-activity-chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px;background:#2b3d57;color:#cfe0ff}.yoom-activity-chip.quiz{background:#4a3470;color:#e3d2ff}.yoom-activity-chip.live{background:#1f4a39;color:#7ff0b8}.yoom-activity-chip.closed{background:#3a3f4b;color:#b6bfce}
+.yoom-activity-close{border:1px solid #7c3946;border-radius:8px;background:#5c2b36;color:#fff;padding:5px 10px;font-size:11px}
+.yoom-activity-answer{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.yoom-activity-answer label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #475873;border-radius:9px;background:#1b293d;font-size:13px;cursor:pointer}.yoom-activity-answer label.selected{border-color:#7fb0ff;background:#223b60}.yoom-activity-answer input{accent-color:#7fb0ff}
+.yoom-activity-answer-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.yoom-activity-answer-foot small,.yoom-activity-hint{font-size:11px;color:#aab7c9}
+.yoom-activity-results{display:flex;flex-direction:column;gap:10px}
+.yoom-result-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}.yoom-result-head em{font-style:normal;color:#7ff0b8;font-size:11px}.yoom-result-head b{color:#c5d2e4;white-space:nowrap}
+.yoom-result-bar{height:8px;background:#26354a;border-radius:6px;overflow:hidden}.yoom-result-bar i{display:block;height:100%;background:#6f9cf0;border-radius:6px;transition:width .3s}
+.yoom-result.correct .yoom-result-bar i{background:#3fc98a}.yoom-result.mine .yoom-result-head span{font-weight:700}
+.yoom-result-voters{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.yoom-voter{font-size:11px;padding:3px 8px;border-radius:12px;background:#2b3d57;color:#e2ebf8}.yoom-voter small{color:#f5c677;font-size:10px}.yoom-voter.right{background:#1f4a39}.yoom-voter.wrong{background:#5c2b36}
+@media(max-width:600px){.yoom-floating-notice{left:10px;right:10px;max-width:none}}
+
+/* ---- Waiting room / lock button ---- */
+.yoom-header-actions{flex-wrap:wrap;justify-content:flex-end}
+.yoom-live-header button:disabled{opacity:.6;cursor:wait}
+.yoom-lock-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:7px;padding:0 5px;border-radius:9px;background:#e8a93a;color:#1b1405;font-size:11px;font-weight:800}
+.yoom-lock-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:2px 0 10px;padding:9px 12px;border:1px solid #59677c;border-radius:8px;background:#26354a;color:#fff;font-weight:700}
+.yoom-lock-toggle.is-locked{background:#7a5a1e;border-color:#c99a3b}
+.yoom-lock-toggle:disabled{opacity:.6;cursor:wait}
+
+/* ---- Camera background panel ---- */
+.yoom-bg-panel{margin:10px 12px 0;padding:14px;border:1px solid #35445a;border-radius:12px;background:#172235}
+.yoom-bg-panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.yoom-bg-panel h3{margin:0;font-size:14px}
+.yoom-bg-panel header button{border:1px solid #59677c;border-radius:8px;background:#26354a;color:#fff;padding:4px 9px}
+.yoom-bg-note{margin:0 0 10px;font-size:12px;color:#b4c1d6}
+.yoom-bg-note.is-warn{color:#f5c677}
+.yoom-bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.yoom-bg-tile{display:flex;flex-direction:column;gap:6px;padding:6px;border:2px solid transparent;border-radius:10px;background:#1f2e45;color:#e6edf8;text-align:center}
+.yoom-bg-tile b{font-size:11px;font-weight:600}
+.yoom-bg-tile.active{border-color:#6ea8ff;background:#27406a}
+.yoom-bg-tile:disabled{opacity:.5;cursor:not-allowed}
+.yoom-bg-thumb{display:grid;place-items:center;aspect-ratio:16/9;border-radius:7px;background:#2c3c57 center/cover no-repeat;color:#9fb2d0;font-size:20px;overflow:hidden}
+.yoom-bg-thumb.blur-light{background:linear-gradient(135deg,#5b7aa6,#9bb4d4);filter:none;color:#fff}
+.yoom-bg-thumb.blur-strong{background:radial-gradient(circle,#7f94b8,#c9d6ea);color:#fff}
+.yoom-media-controls{flex-wrap:wrap}
+
+.yoom-floating-notice.yoom-lock-notice{top:auto;bottom:24px;right:50%;transform:translateX(50%);background:#172235;border-color:#344155}
+@keyframes yoomJoinIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.yoom-floating-notice.yoom-lock-notice{left:10px;right:10px;transform:none}.yoom-participant-notices{left:10px;right:10px;width:auto}}

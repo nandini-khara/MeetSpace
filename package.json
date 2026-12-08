@@ -1,0 +1,26 @@
+{
+  "name": "meetspace-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@livekit/components-react": "^2.9.14",
+    "@livekit/components-styles": "^1.1.6",
+    "@livekit/track-processors": "^0.7.2",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.1",
+    "jspdf": "^3.0.1",
+    "livekit-client": "^2.15.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.3.5"
+  }
+}

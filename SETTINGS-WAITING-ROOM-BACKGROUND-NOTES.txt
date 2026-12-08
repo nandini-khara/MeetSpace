@@ -1,0 +1,46 @@
+YOOM MeetSpace - lock/unlock, waiting room, settings, camera backgrounds
+=======================================================================
+
+AFTER REPLACING THE FILES
+1. In the project root run:  npm install      (adds @livekit/track-processors for camera backgrounds)
+2. Restart the Node server (cd server && npm run dev). On start it adds two columns to the users table
+   (avatar_path, avatar_updated_at). server/schema.sql has the same lines if you prefer to run it by hand.
+3. Restart Vite (npm run dev).
+
+1. LOCK / UNLOCK
+- The host now has a Lock class / Unlock class button in three places: the room header, the Waiting room card
+  (top of the right-hand panel) and the control bar under the video. The button changes to "Unlock class" while
+  the class is locked and shows how many people are waiting.
+
+2. WAITING ROOM (locked class)
+- Once the host locks the class, EVERYONE who is not already connected to the room (including people who were in
+  earlier and left) sees "Waiting room - Please wait for the teacher" and the host is notified
+  ("<name> wants to join the meeting", plus a short chime and a counter on the lock button).
+- The host sees the person in the Waiting room card with Admit / Reject.
+  Admit  -> the person joins the class automatically.
+  Reject -> the person sees "The teacher didn't admit you" and cannot re-request until the host unlocks / locks again.
+- One admission lets a person in once. If they leave a locked class and come back, they wait again.
+- Someone who is still connected (for example refreshing the page) is not sent back to the waiting room.
+- Unlocking lets everyone who is waiting in. Locking again starts with an empty waiting room.
+- Fixed: the start-class check no longer blocks students who open the invite link when recording is not configured.
+
+3. SETTINGS (sidebar > Settings)
+- Change profile picture (cropped to a square, JPG/PNG/WebP, max 2 MB) and remove it. It shows in the sidebar and top bar.
+- Change your name.
+- Change password (current + new password).
+- Forgot password: emails a 6-digit code to your account email, then set a new password with the code.
+  (If SMTP is not configured and DEV_SHOW_OTP=true, the code is printed in the server terminal.)
+- Log out.
+- Delete account (asks for your password): removes the account, its classes, chats, recordings and whiteboard PDFs.
+
+4. CAMERA BACKGROUNDS
+- New "Background" button in the room control bar: None, Light blur, Strong blur, 10 themes
+  (Classroom, Library, Modern office, Sunset, Ocean, Forest, Night sky, Violet glow, Soft peach, Dark studio)
+  and "My picture". Others in the class (and the recording) see the effect.
+- Pick a background before or after turning the camera on; it is re-applied if the camera is switched off and on.
+- Needs a recent Chrome / Edge / Safari. The first use downloads the small segmentation model from the internet.
+
+FILES CHANGED / ADDED
+server/index.js, server/schema.sql, src/App.jsx, src/LiveMeetingRoom.jsx, src/styles.css, src/live-room.css,
+package.json, package-lock.json
+New: src/SettingsPage.jsx, src/CameraBackground.jsx

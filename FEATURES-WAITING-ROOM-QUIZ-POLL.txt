@@ -1,0 +1,6 @@
+New features (nothing else changed)
+
+1. Recordings / whiteboard PDFs for participants: anyone who joined a class can see and open its recording and whiteboard PDF (Recordings page) once the class has ended; classes they attended also appear in Previous. People who never joined cannot.
+2. Waiting room: the teacher can "Lock class" (header button). While locked, anyone new who tries to join sees a waiting screen; the teacher gets a notification ("<name> wants to join the meeting") and a "Waiting room" card in the classroom with Admit / Reject. People already in the class (or who were in before the lock) can still rejoin. Unlocking lets everyone who is waiting in.
+3. Quiz & Poll: new "Quiz & Poll" tab in the classroom. The teacher creates a poll or a quiz (2-6 options, one correct answer for quizzes). Students answer, can change their answer while it is open (shown as "edited"), and after answering everyone sees each option with who chose it. The correct answer of a quiz is revealed to students when the teacher closes it.
+New tables are created automatically when the server starts (also added to server/schema.sql). Restart the Node server after replacing the files.
