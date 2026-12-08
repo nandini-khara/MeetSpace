@@ -800,12 +800,17 @@ function Whiteboard({ roomCode, isHost }) {
   const points = useRef([]);
   const pendingCanvasImage = useRef(null);
   const strokesRef = useRef([]);
+  const undoStackRef = useRef([]);
+  const redoStackRef = useRef([]);
+  const currentStrokeGroupRef = useRef(null);
   const [color, setColor] = useState('#172033');
   const [lineWidth, setLineWidth] = useState(3);
   const [pages, setPages] = useState(1);
   const [notice, setNotice] = useState('');
   const [hasInk, setHasInk] = useState(false);
   const [boardReady, setBoardReady] = useState(false);
+  const [history, setHistory] = useState({ undo: 0, redo: 0 });
+  const [isDrawing, setIsDrawing] = useState(false);
 
   useEffect(() => {
     if (!pendingCanvasImage.current || !canvasRef.current) return;
@@ -850,6 +855,32 @@ function Whiteboard({ roomCode, isHost }) {
       ctx.stroke();
     }
     setHasInk(true);
+  }
+
+  function updateHistory() {
+    setHistory({ undo: undoStackRef.current.length, redo: redoStackRef.current.length });
+  }
+
+  function redrawBoard(strokes) {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    strokes.forEach(drawStroke);
+    setHasInk(strokes.length > 0);
+  }
+
+  async function broadcastCurrentStrokes() {
+    await queueSend({ type: 'whiteboard-clear' });
+    let batch = [], size = 0;
+    for (const stroke of strokesRef.current) {
+      const length = JSON.stringify(stroke).length;
+      if (batch.length && size + length > 8000) {
+        await queueSend({ type: 'whiteboard-strokes', strokes: batch });
+        batch = []; size = 0;
+      }
+      batch.push(stroke); size += length;
+    }
+    if (batch.length) await queueSend({ type: 'whiteboard-strokes', strokes: batch });
   }
 
   useEffect(() => {
@@ -932,6 +963,7 @@ function Whiteboard({ roomCode, isHost }) {
       const chunk = all.slice(Math.max(0, i - (i ? 1 : 0)), i + 150);
       const stroke = { points: chunk, color: pen.current.color, width: pen.current.width };
       strokesRef.current.push(stroke);
+      currentStrokeGroupRef.current?.push(stroke);
       queueSend({ type: 'whiteboard-stroke', stroke });
     }
   }
@@ -939,6 +971,10 @@ function Whiteboard({ roomCode, isHost }) {
   function pointerDown(e) {
     if (!isHost) return;
     drawing.current = true; points.current = []; sentUpTo.current = 0;
+    setIsDrawing(true);
+    redoStackRef.current = [];
+    currentStrokeGroupRef.current = [];
+    updateHistory();
     pen.current = { color, width: lineWidth };
     const pt = canvasPoint(e);
     points.current.push(pt);
@@ -958,6 +994,11 @@ function Whiteboard({ roomCode, isHost }) {
     if (!drawing.current) return;
     drawing.current = false;
     flushStroke();
+    setIsDrawing(false);
+    const strokes = currentStrokeGroupRef.current || [];
+    if (strokes.length) undoStackRef.current.push({ type: 'stroke', strokes });
+    currentStrokeGroupRef.current = null;
+    updateHistory();
   }
   async function addPage() {
     if (!isHost) return;
@@ -968,8 +1009,41 @@ function Whiteboard({ roomCode, isHost }) {
   }
   async function clearBoard() {
     if (!isHost) return;
-    const c = canvasRef.current; c.getContext('2d').clearRect(0, 0, c.width, c.height); strokesRef.current = []; setHasInk(false);
+    if (!strokesRef.current.length) return;
+    undoStackRef.current.push({ type: 'clear', strokes: strokesRef.current.slice() });
+    redoStackRef.current = [];
+    strokesRef.current = [];
+    redrawBoard(strokesRef.current);
+    updateHistory();
     queueSend({ type: 'whiteboard-clear' });
+  }
+
+  async function undoBoard() {
+    if (!isHost || drawing.current || !undoStackRef.current.length) return;
+    const action = undoStackRef.current.pop();
+    redoStackRef.current.push(action);
+    if (action.type === 'stroke') {
+      strokesRef.current.splice(-action.strokes.length, action.strokes.length);
+    } else {
+      strokesRef.current = action.strokes.slice();
+    }
+    redrawBoard(strokesRef.current);
+    updateHistory();
+    await broadcastCurrentStrokes();
+  }
+
+  async function redoBoard() {
+    if (!isHost || drawing.current || !redoStackRef.current.length) return;
+    const action = redoStackRef.current.pop();
+    undoStackRef.current.push(action);
+    if (action.type === 'stroke') {
+      strokesRef.current.push(...action.strokes);
+    } else {
+      strokesRef.current = [];
+    }
+    redrawBoard(strokesRef.current);
+    updateHistory();
+    await broadcastCurrentStrokes();
   }
   async function savePdf() {
     const canvas = canvasRef.current;
@@ -1004,6 +1078,8 @@ function Whiteboard({ roomCode, isHost }) {
         {isHost && <div className="yoom-board-controls">
           <label>Pen <input aria-label="Pen colour" type="color" value={color} onChange={e => setColor(e.target.value)} /></label>
           <label>Size <input aria-label="Pen size" type="range" min="1" max="32" value={lineWidth} onChange={e => setLineWidth(Number(e.target.value))} /></label>
+          <button aria-label="Undo whiteboard action" title="Undo" onClick={undoBoard} disabled={!history.undo || isDrawing}><i className="bi bi-arrow-counterclockwise" /></button>
+          <button aria-label="Redo whiteboard action" title="Redo" onClick={redoBoard} disabled={!history.redo || isDrawing}><i className="bi bi-arrow-clockwise" /></button>
           <button onClick={() => setColor('#ffffff')}>Eraser</button>
           <button onClick={() => setColor('#172033')}>Pen</button>
         </div>}
