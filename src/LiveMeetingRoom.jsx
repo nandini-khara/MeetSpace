@@ -494,6 +494,7 @@ function MeetingStage({ isHost, roomCode, waiting }) {
   const room = useRoomContext();
   const participants = useParticipants();
   const { localParticipant, isMicrophoneEnabled, isCameraEnabled, isScreenShareEnabled } = useLocalParticipant();
+  useMicrophoneStatusRefresh();
   const tracks = useTracks(
     [{ source: Track.Source.Camera, withPlaceholder: true }, { source: Track.Source.ScreenShare, withPlaceholder: false }],
     { onlySubscribed: false }
@@ -574,6 +575,7 @@ function MeetingStage({ isHost, roomCode, waiting }) {
       <div className="yoom-video-grid">
         {visibleTracks.length ? visibleTracks.slice(0, 6).map((trackRef) => (
           <div className={`yoom-video-tile ${trackRef.source === Track.Source.ScreenShare ? 'yoom-screen-tile' : ''}`} key={`${trackRef.participant.identity}-${trackRef.source}`}>
+            <MicrophoneStatusIcon participant={trackRef.participant} />
             {trackRef.source === Track.Source.Camera && trackRef.participant.isCameraEnabled === false ? (
               <div className="yoom-camera-placeholder">
                 <ParticipantAvatar participant={trackRef.participant} />
@@ -589,6 +591,7 @@ function MeetingStage({ isHost, roomCode, waiting }) {
           </div>
         )) : participants.slice(0, 6).map(p => (
           <div className="yoom-video-placeholder" key={p.identity}>
+            <MicrophoneStatusIcon participant={p} />
             <ParticipantAvatar participant={p} />
             <b>{p.name || p.identity}{p.isLocal ? ' · You' : ''}</b>
           </div>
@@ -620,6 +623,37 @@ function MeetingStage({ isHost, roomCode, waiting }) {
       {screenShareRequest && isHost && <div className="yoom-media-notice">A participant is requesting screen-sharing permission. Use “Allow participant sharing” to enable it.</div>}
       {chatOpen && <ChatPanel meetingCode={roomCode || window.location.pathname.split("/").pop()} />}
     </div>
+  );
+}
+
+function useMicrophoneStatusRefresh() {
+  const room = useRoomContext();
+  const [, refresh] = useState(0);
+
+  useEffect(() => {
+    const update = () => refresh(version => version + 1);
+    const events = [
+      RoomEvent.TrackMuted,
+      RoomEvent.TrackUnmuted,
+      RoomEvent.TrackPublished,
+      RoomEvent.TrackUnpublished,
+      RoomEvent.LocalTrackPublished,
+      RoomEvent.LocalTrackUnpublished,
+    ];
+    events.forEach(event => room.on(event, update));
+    return () => events.forEach(event => room.off(event, update));
+  }, [room]);
+}
+
+function MicrophoneStatusIcon({ participant }) {
+  const isEnabled = participant.isMicrophoneEnabled;
+  const status = isEnabled ? 'on' : 'muted';
+  const label = `${participant.name || participant.identity}'s microphone ${status}`;
+
+  return (
+    <span className={`yoom-mic-status ${isEnabled ? 'is-on' : 'is-off'}`} role="img" aria-label={label} title={label}>
+      <i className={`bi ${isEnabled ? 'bi-mic-fill' : 'bi-mic-mute-fill'}`} aria-hidden="true" />
+    </span>
   );
 }
 
@@ -707,6 +741,7 @@ function ChatPanel({ meetingCode }) {
 
 function ParticipantsPanel({ isHost, roomCode }) {
   const participants = useParticipants();
+  useMicrophoneStatusRefresh();
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState('');
   const [selected, setSelected] = useState(null);
@@ -738,6 +773,7 @@ function ParticipantsPanel({ isHost, roomCode }) {
           <button className="yoom-person-profile" onClick={() => setSelected(p)}>
             <div className="yoom-avatar">{(p.name || p.identity || '?').slice(0, 1).toUpperCase()}</div>
             <div className="yoom-person-name"><b>{p.name || p.identity}</b><small>{p.isLocal ? 'You' : 'Participant'}</small></div>
+            <MicrophoneStatusIcon participant={p} />
           </button>
           {isHost && !p.isLocal && <div className="yoom-person-actions">
             <button disabled={!!busy} onClick={() => moderate(p.identity, 'mute')}>Mute</button>
