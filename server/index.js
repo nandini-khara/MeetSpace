@@ -128,7 +128,7 @@ async function sendVerificationEmail(email, code) {
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
   await transporter.sendMail({
-    from: MAIL_FROM || SMTP_USER,
+    from: { name: 'MeetSpace', address: MAIL_FROM || SMTP_USER },
     to: email,
     subject: 'Your MeetSpace verification code',
     text: `Your MeetSpace verification code is ${code}. It expires in 10 minutes. If you did not create an account, ignore this email.`,
@@ -229,13 +229,16 @@ async function sendPasswordResetEmail(email, code) {
     secure: String(SMTP_SECURE || 'true') === 'true',
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
-  await transporter.sendMail({
-    from: MAIL_FROM || SMTP_USER,
+  const info = await transporter.sendMail({
+    from: { name: 'MeetSpace', address: MAIL_FROM || SMTP_USER },
     to: email,
     subject: 'Your MeetSpace password reset code',
     text: `Your MeetSpace password reset code is ${code}. It expires in 10 minutes. If you did not request a reset, your password will stay the same.`,
     html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#20283a"><h2>Reset your MeetSpace password</h2><p>Use this code to choose a new password:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;background:#f2f5fb;padding:18px;border-radius:12px;text-align:center">${code}</div><p>This code expires in 10 minutes. If you did not request a reset, you can ignore this email and your password will stay the same.</p></div>`,
   });
+  if (!info.accepted.some((recipient) => recipient.toLowerCase() === email.toLowerCase())) {
+    throw new Error('The email provider did not accept this reset-code recipient. Check the recipient address and mail-provider restrictions.');
+  }
 }
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'MeetSpace authentication API' }));
@@ -359,7 +362,7 @@ app.post('/api/auth/login', async (req, res) => {
   if (!emailPattern.test(email) || !password) return res.status(400).json({ message: 'Enter your email and password.' });
   try {
     const result = await pool.query('SELECT id,full_name,email,password_hash,email_verified,avatar_updated_at FROM users WHERE email=$1', [email]);
-    if (!result.rowCount) return res.status(401).json({ message: 'Email or password is incorrect.' });
+    if (!result.rowCount) return res.status(404).json({ message: 'No account exists for this email. Please sign up first.' });
     const user = result.rows[0];
     const passwordMatches = await bcrypt.compare(password, user.password_hash);
     if (!passwordMatches) return res.status(401).json({ message: 'Email or password is incorrect.' });
@@ -369,14 +372,13 @@ app.post('/api/auth/login', async (req, res) => {
   } catch (error) { console.error('Login error:', error); return res.status(500).json({ message: 'Could not log in. Check the database connection.' }); }
 });
 
-// Step 1 of password reset: email a 6-digit code. The reply is the same whether or not the account exists.
+// Step 1 of password reset: email a 6-digit code to an existing account.
 app.post('/api/auth/forgot-password', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   if (!emailPattern.test(email)) return res.status(400).json({ message: 'Enter a valid email address.' });
-  const genericReply = { message: 'If an account exists for that email, a 6-digit reset code has been sent. It expires in 10 minutes.' };
   try {
-    const user = await pool.query('SELECT id FROM users WHERE email=$1 AND email_verified=TRUE', [email]);
-    if (!user.rowCount) return res.json(genericReply);
+    const user = await pool.query('SELECT id FROM users WHERE email=$1', [email]);
+    if (!user.rowCount) return res.status(404).json({ message: 'No account exists for this email. Please sign up first.' });
     const code = String(crypto.randomInt(100000, 1000000));
     await pool.query(
       `INSERT INTO password_resets (email, code_hash, expires_at, attempts)
@@ -390,7 +392,7 @@ app.post('/api/auth/forgot-password', async (req, res) => {
       console.error('Password reset email error:', mailError.message);
       return res.status(503).json({ message: mailError.message || 'Could not send the reset email.' });
     }
-    return res.json(genericReply);
+    return res.json({ message: 'A 6-digit reset code has been sent. It expires in 10 minutes.' });
   } catch (error) {
     console.error('Forgot password error:', error);
     return res.status(500).json({ message: 'Could not start the password reset. Please try again.' });
@@ -402,12 +404,26 @@ app.post('/api/auth/reset-password', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const code = String(req.body?.code || '').trim();
   const password = String(req.body?.password || '');
-  if (!emailPattern.test(email) || !/^\d{6}$/.test(code)) return res.status(400).json({ message: 'Enter the 6-digit code sent to your email.' });
+  if (!emailPattern.test(email)) return res.status(400).json({ message: 'Enter a valid email address.' });
+  try {
+    const account = await pool.query('SELECT id FROM users WHERE email=$1', [email]);
+    if (!account.rowCount) return res.status(404).json({ message: 'No account exists for this email. Please sign up first.' });
+  } catch (error) {
+    console.error('Reset password account lookup error:', error);
+    return res.status(500).json({ message: 'Could not verify the account. Please try again.' });
+  }
+  if (!/^\d{6}$/.test(code)) return res.status(400).json({ message: 'Enter the 6-digit code sent to your email.' });
   if (!passwordPattern.test(password)) return res.status(400).json({ message: 'Password must be 8–72 characters and include uppercase, lowercase, a digit and a special character.' });
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    const found = await client.query('SELECT * FROM password_resets WHERE email=$1 FOR UPDATE', [email]);
+    const found = await client.query(
+      `SELECT r.* FROM password_resets r
+       JOIN users u ON u.email=r.email
+       WHERE r.email=$1
+       FOR UPDATE OF r, u`,
+      [email]
+    );
     if (!found.rowCount) { await client.query('ROLLBACK'); return res.status(400).json({ message: 'No reset request found. Please request a new code.' }); }
     const record = found.rows[0];
     if (new Date(record.expires_at) < new Date()) { await client.query('DELETE FROM password_resets WHERE email=$1', [email]); await client.query('COMMIT'); return res.status(400).json({ message: 'This code has expired. Please request a new one.' }); }
@@ -415,10 +431,14 @@ app.post('/api/auth/reset-password', async (req, res) => {
     const valid = crypto.timingSafeEqual(Buffer.from(hashCode(code)), Buffer.from(record.code_hash));
     if (!valid) { await client.query('UPDATE password_resets SET attempts=attempts+1 WHERE email=$1', [email]); await client.query('COMMIT'); return res.status(400).json({ message: 'That reset code is incorrect. Please try again.' }); }
     const passwordHash = await bcrypt.hash(password, 12);
-    await client.query('UPDATE users SET password_hash=$2 WHERE email=$1', [email, passwordHash]);
+    const updatedUser = await client.query('UPDATE users SET password_hash=$2 WHERE email=$1 RETURNING email_verified', [email, passwordHash]);
+    if (!updatedUser.rowCount) throw new Error('The account no longer exists. Please request a new reset code.');
     await client.query('DELETE FROM password_resets WHERE email=$1', [email]);
     await client.query('COMMIT');
-    return res.json({ message: 'Password updated. Please log in with your new password.' });
+    const message = updatedUser.rows[0].email_verified
+      ? 'Password updated. Please log in with your new password.'
+      : 'Password updated. Verify your email before logging in.';
+    return res.json({ message });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     console.error('Reset password error:', error);

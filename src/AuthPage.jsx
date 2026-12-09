@@ -81,8 +81,7 @@ export default function AuthPage({ initialView = "signup", onViewChange, onAuthe
       const target = email.trim().toLowerCase();
       const data = await request("/auth/forgot-password", { email: target });
       setResetEmail(target); setResetCode(""); setNewPassword("");
-      changeView("reset");
-      setNotice(data.message || "If an account exists for that email, a reset code has been sent.");
+      setNotice(data.message || "If an account exists for that email, a reset code will be sent.");
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
@@ -142,7 +141,7 @@ export default function AuthPage({ initialView = "signup", onViewChange, onAuthe
             <form onSubmit={submitVerify} className="auth-form verify-form"><label>Verification code<div className="auth-input-wrap code-input-wrap"><i className="bi bi-shield-lock" /><input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" maxLength={6} required /></div></label>
               {error && <div className="auth-alert error"><i className="bi bi-exclamation-circle-fill" />{error}</div>}{notice && <div className="auth-alert success"><i className="bi bi-check-circle-fill" />{notice}</div>}
               <button className="auth-submit" type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify email"}<i className="bi bi-arrow-right" /></button>
-            </form><div className="auth-switch">Didn't receive the code? <button disabled={busy} onClick={resendCode}>Resend code</button></div><button className="auth-back-link" onClick={() => changeView("signup")}><i className="bi bi-arrow-left" /> Back to sign up</button>
+            </form><div className="auth-switch">Didn't receive the code? <button type="button" className="auth-resend-button" disabled={busy} onClick={resendCode}>{busy ? "Sending code…" : "Resend code"}</button></div><button className="auth-back-link" onClick={() => changeView("signup")}><i className="bi bi-arrow-left" /> Back to sign up</button>
           </>}
           {view === "login" && <>
             <div className="auth-step-label">WELCOME BACK</div><h2>Good to see you.</h2><p className="auth-form-subtitle">Log in and pick up where your class left off.</p>
@@ -159,19 +158,28 @@ export default function AuthPage({ initialView = "signup", onViewChange, onAuthe
             <form onSubmit={submitForgot} className="auth-form">
               <label>Email address<div className="auth-input-wrap"><i className="bi bi-envelope" /><input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required /></div></label>
               {error && <div className="auth-alert error"><i className="bi bi-exclamation-circle-fill" />{error}</div>}
+              {notice && <div className="auth-alert success"><i className="bi bi-check-circle-fill" />{notice}</div>}
               <button className="auth-submit" type="submit" disabled={busy}>{busy ? "Sending code…" : "Send reset code"}<i className="bi bi-arrow-right" /></button>
             </form>
-            <button className="auth-back-link" onClick={() => changeView("login")}><i className="bi bi-arrow-left" /> Back to log in</button>
+            {notice && <div className="auth-secondary-actions">
+              <button className="auth-back-link" onClick={() => changeView("reset")}>Enter reset code <i className="bi bi-arrow-right" /></button>
+              <button className="auth-back-link" onClick={() => changeView("login")}><i className="bi bi-arrow-left" /> Back to log in</button>
+            </div>}
+            {!notice && <button className="auth-back-link" onClick={() => changeView("login")}><i className="bi bi-arrow-left" /> Back to log in</button>}
           </>}
           {view === "reset" && <>
-            <div className="auth-step-label">CHOOSE A NEW PASSWORD</div><div className="verify-icon"><i className="bi bi-envelope-check" /></div><h2>Check your inbox</h2><p className="auth-form-subtitle">Enter the 6-digit code sent to<br /><strong>{resetEmail}</strong></p>
+            <div className="auth-step-label">CHOOSE A NEW PASSWORD</div><div className="verify-icon"><i className="bi bi-envelope-check" /></div><h2>Enter your reset code</h2><p className="auth-form-subtitle">If an account exists for <strong>{resetEmail}</strong>, a reset code will be sent. A password can only be reset for an existing account.</p>
             <form onSubmit={submitReset} className="auth-form verify-form">
               <label>Reset code<div className="auth-input-wrap code-input-wrap"><i className="bi bi-shield-lock" /><input inputMode="numeric" autoComplete="one-time-code" value={resetCode} onChange={(e) => setResetCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" maxLength={6} required /></div></label>
               <label>New password<div className="auth-input-wrap"><i className="bi bi-lock" /><input type={showPassword ? "text" : "password"} autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Create a new password" required /><button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"}><i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`} /></button></div></label>
               <div className="password-rules"><div className="rules-heading">PASSWORD CHECKLIST</div>{passwordRules.map((rule) => <div className={rule.test(newPassword) ? "rule-ok" : ""} key={rule.label}><i className={`bi ${rule.test(newPassword) ? "bi-check-circle-fill" : "bi-circle"}`} />{rule.label}</div>)}</div>
               {error && <div className="auth-alert error"><i className="bi bi-exclamation-circle-fill" />{error}</div>}{notice && <div className="auth-alert success"><i className="bi bi-check-circle-fill" />{notice}</div>}
               <button className="auth-submit" type="submit" disabled={busy || resetCode.length !== 6}>{busy ? "Updating…" : "Update password"}<i className="bi bi-arrow-right" /></button>
-            </form><div className="auth-switch">Didn't receive the code? <button disabled={busy} onClick={resendResetCode}>Resend code</button></div><button className="auth-back-link" onClick={() => changeView("login")}><i className="bi bi-arrow-left" /> Back to log in</button>
+            </form><div className="auth-switch">Didn't receive the code? <button type="button" className="auth-resend-button" disabled={busy} onClick={resendResetCode}>{busy ? "Sending code…" : "Resend code"}</button></div>
+            <div className="auth-secondary-actions">
+              <button className="auth-back-link" onClick={() => changeView("signup")}>Create account <i className="bi bi-arrow-right" /></button>
+              <button className="auth-back-link" onClick={() => changeView("login")}><i className="bi bi-arrow-left" /> Back to log in</button>
+            </div>
           </>}
           <div className="auth-security-note"><i className="bi bi-shield-check" /><span>Your account details are protected with secure encryption.</span></div>
         </div>
